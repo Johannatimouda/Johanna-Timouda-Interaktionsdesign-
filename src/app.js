@@ -34,6 +34,7 @@ const state = {
   camping: { date: '2027-06-11', nights: 2, guests: 2, vehicle: '' },
   packageBooking: { dateOption: 0, packageId: 'reset' },
   privateInquiry: { name: '', email: '', phone: '', desiredDate: '', details: '' },
+  wholeInquiry: { name: '', email: '', phone: '', desiredDate: '', details: '' },
   contact: { name: '', firstName: '', lastName: '', email: '', phone: '', message: '' },
   inquirySent: false,
   inquiryTopic: null,
@@ -91,7 +92,6 @@ const copy = {
     welcomeGalleryNext: 'Nästa bild',
     welcomeGalleryPosition: 'Bild',
     welcomeGalleryOf: 'av',
-    saunaEyebrow: '02',
     saunaTitle: 'Boka bastun',
     saunaIntro: 'Oavsett om du vill dela bastuupplevelsen med andra eller njuta av en stund helt för dig själv finns det möjlighet att boka bastun på Loimos.',
     saunaSharedTitle: 'Boka en plats',
@@ -105,7 +105,6 @@ const copy = {
     sharedSaunaLine: 'Gemensam plats',
     privateSaunaLine: 'Hela bastun privat · pris på förfrågan',
     chooseTime: 'Välj datum & tid',
-    exploreEyebrow: '03',
     exploreTitle: 'UTFORSKA LOIMOS',
     exploreText: 'Upptäck platser och upplevelser på Loimos.',
     placeSauna: 'Bastun',
@@ -117,7 +116,6 @@ const copy = {
     placeHouse: 'Gårdshuset',
     placeCamp: 'Campingplatsen',
     mapAlt: 'Illustrerad karta över Loimos med camping, bastu, loge, paviljong, trädgård och parkering.',
-    packagesEyebrow: '04',
     packagesTitle: 'UPPLEVELSEPAKET',
     packagesText: 'Se detaljer och välj ett exempeldatum. Tillgänglighet bekräftas separat.',
     reset: 'Reset',
@@ -130,13 +128,11 @@ const copy = {
     openPackage: 'Se',
     packageOfferOne: 'Romantisk getaway',
     packageOfferTwo: 'Kalaset mitt på dan',
-    campingEyebrow: '05',
     campingTitle: 'CAMPING',
     campingText: 'En egen bokningsbar del av Loimos nära havet och naturen.',
     campingInfo: 'Välj exempeldatum. Praktiska villkor och platstillgång bekräftas separat.',
     campingPrice: 'Pris: varierar',
     chooseDate: 'Välj datum',
-    eventsEyebrow: '06',
     eventsTitle: 'EVENT',
     eventsText: 'Exempel på evenemang · datum enligt kalender',
     eventPizza: 'Pizza & bärs',
@@ -150,7 +146,6 @@ const copy = {
     eventDateLabel: 'DATUM ENLIGT KALENDER',
     eventSeeDates: 'Se datum',
     allEvents: 'Visa eventkalender',
-    wholeEyebrow: '07',
     wholeTitle: 'HELA LOIMOS',
     wholeText: 'För bröllop, jubileum, företag och retreat vid havet.',
     wholeBookingHeading: 'Boka hela Loimos',
@@ -320,7 +315,6 @@ const copy = {
     welcomeGalleryNext: 'Next photo',
     welcomeGalleryPosition: 'Photo',
     welcomeGalleryOf: 'of',
-    saunaEyebrow: '02',
     saunaTitle: 'Book the sauna',
     saunaIntro: 'Whether you want to share the sauna experience with others or enjoy a moment to yourself, you can book the sauna at Loimos.',
     saunaSharedTitle: 'Book a place',
@@ -334,7 +328,6 @@ const copy = {
     sharedSaunaLine: 'Shared session',
     privateSaunaLine: 'Private sauna · price on request',
     chooseTime: 'Choose a date & time',
-    exploreEyebrow: '03',
     exploreTitle: 'EXPLORE LOIMOS',
     exploreText: 'Discover places and experiences at Loimos.',
     placeSauna: 'The sauna',
@@ -346,7 +339,6 @@ const copy = {
     placeHouse: 'Farmhouse',
     placeCamp: 'Camping',
     mapAlt: 'Illustrated map of Loimos showing camping, sauna, lodge, pavilion, garden and parking.',
-    packagesEyebrow: '04',
     packagesTitle: 'EXPERIENCE PACKAGES',
     packagesText: 'See details and choose a sample date. Availability is confirmed separately.',
     reset: 'Reset',
@@ -359,13 +351,11 @@ const copy = {
     openPackage: 'View',
     packageOfferOne: 'Romantic getaway',
     packageOfferTwo: 'Party in the middle of the day',
-    campingEyebrow: '05',
     campingTitle: 'CAMPING',
     campingText: 'A separate, bookable Loimos stay close to sea and nature.',
     campingInfo: 'Select sample dates. Practical details and availability are confirmed separately.',
     campingPrice: 'Price: varies',
     chooseDate: 'Choose dates',
-    eventsEyebrow: '06',
     eventsTitle: 'EVENTS',
     eventsText: 'Example events · dates according to calendar',
     eventPizza: 'Pizza & beer',
@@ -379,7 +369,6 @@ const copy = {
     eventDateLabel: 'DATE PER CALENDAR',
     eventSeeDates: 'See dates',
     allEvents: 'View event calendar',
-    wholeEyebrow: '07',
     wholeTitle: 'ALL OF LOIMOS',
     wholeText: 'For weddings, jubilees, company events and retreats by the sea.',
     wholeBookingHeading: 'Book all of Loimos',
@@ -678,7 +667,6 @@ function renderHome() {
         </section>
 
         <section class="section sauna-section" id="sauna">
-          <p class="eyebrow">${t('saunaEyebrow')}</p>
           <h2>${t('saunaTitle')}</h2>
           <p class="sauna-intro">${t('saunaIntro')}</p>
           <div class="sauna-card-grid">
@@ -705,7 +693,6 @@ function renderHome() {
 
         <section class="section explore-section" id="explore">
           <div class="section-heading">
-            <p class="eyebrow">${t('exploreEyebrow')}</p>
             <h2>${t('exploreTitle')}</h2>
             <p class="lead">${t('exploreText')}</p>
           </div>
@@ -714,7 +701,6 @@ function renderHome() {
 
         <section class="section packages-section" id="packages">
           <div class="section-heading">
-            <p class="eyebrow">${t('packagesEyebrow')}</p>
             <h2>${t('packagesTitle')}</h2>
             <p class="lead">${t('packagesText')}</p>
           </div>
@@ -730,7 +716,6 @@ function renderHome() {
 
         <section class="section camping-section" id="camping">
           <div class="section-heading">
-            <p class="eyebrow">${t('campingEyebrow')}</p>
             <h2>${t('campingTitle')}</h2>
             <p class="lead">${t('campingText')}</p>
           </div>
@@ -744,7 +729,6 @@ function renderHome() {
 
         <section class="section events-section" id="events">
           <div class="section-heading">
-            <p class="eyebrow">${t('eventsEyebrow')}</p>
             <h2>${t('eventsTitle')}</h2>
             <p class="lead">${t('eventsText')}</p>
           </div>
@@ -758,7 +742,6 @@ function renderHome() {
 
         <section class="section whole-section">
           <div class="section-heading">
-            <p class="eyebrow">${t('wholeEyebrow')}</p>
             <h2>${t('wholeTitle')}</h2>
             <p class="lead">${t('wholeText')}</p>
           </div>
@@ -768,7 +751,7 @@ function renderHome() {
               <h3 id="whole-booking-title">${t('wholeBookingHeading')}</h3>
               <p>${t('wholeBookingText')}</p>
               <p>${t('wholeInquiryText')}</p>
-              ${link(t('wholeBookingCta'), '/contact?topic=whole-loimos', 'button button-dark')}
+              ${link(t('wholeBookingCta'), '/contact?topic=whole-loimos&view=enquiry', 'button button-dark')}
             </div>
           </section>
           <section class="whole-map-section" aria-labelledby="whole-map-title">
@@ -1029,6 +1012,21 @@ function bookingShell(kind, step, totalSteps, content) {
     private: { image: heroImage, label: t('wholeText') },
     packages: { image: heroImage, label: t('packagesText') },
   }[kind]
+  if (kind === 'sauna') {
+    return `<div class="booking-stage">
+      <main id="main" class="booking-page sauna-booking-page">
+        <div class="booking-visual-band booking-visual-band--sauna">
+          <img src="${visual.image}" alt="">
+          <div class="sauna-hero-shade"></div>
+          <div class="sauna-hero-controls">
+            ${link(logoLockup('', 'Loimos'), '/', 'booking-wordmark')}
+            <button class="language-toggle" type="button" data-action="toggle-language" aria-label="${t('languageLabel')}">${t('language')}</button>
+          </div>
+        </div>
+        <div class="booking-content">${content}</div>
+      </main>
+    </div>`
+  }
   return `<div class="booking-stage">
     <main id="main" class="booking-page">
       ${bookingHeader(kind, step, totalSteps)}
@@ -1039,6 +1037,16 @@ function bookingShell(kind, step, totalSteps, content) {
       </div>
       <div class="booking-content">${content}</div>
     </main>
+  </div>`
+}
+
+function saunaProgress(step) {
+  const label = `${t('step')} ${step} ${t('of')} 4`
+  const bars = Array.from({ length: 4 }, (_, index) =>
+    `<span class="progress-bar ${index < step ? 'complete' : ''}"></span>`).join('')
+  return `<div class="sauna-progress">
+    <span>${label}</span>
+    <div class="sauna-progress-bars" role="progressbar" aria-label="${t('booking')}" aria-valuenow="${step}" aria-valuemin="1" aria-valuemax="4" aria-valuetext="${label}">${bars}</div>
   </div>`
 }
 
@@ -1054,7 +1062,7 @@ function saunaBooking(step) {
   let content = ''
 
   if (step === 1) {
-    content = `<div class="booking-heading"><p class="eyebrow">${isPrivate ? t('privateSaunaExclusive') : t('booking')}</p><h1>${t('dateAndTime')}</h1><p>${isPrivate ? t('privateSaunaHelp') : t('dateAndTimeHelp')}</p></div>
+    content = `<div class="booking-heading"><p class="eyebrow">${isPrivate ? t('privateSaunaExclusive') : t('booking')}</p><h1>${t('dateAndTime')}</h1>${saunaProgress(step)}<p>${isPrivate ? t('privateSaunaHelp') : t('dateAndTimeHelp')}</p></div>
       <section class="booking-panel booking-date-panel">
         <div class="booking-calendar-column">
           <div class="field-title">${t('selectDate')}</div>
@@ -1083,14 +1091,14 @@ function saunaBooking(step) {
       </section>
       <div class="booking-actions">${link(t('backToHome'), '/', 'text-link')}${button(t('continue'), 'continue', 'button button-dark', selectedSlotPlaces === 0)}</div>`
   } else if (step === 2) {
-    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')} · ${t('step')} 2 ${t('of')} 4</p><h1>${t('yourDetails')}</h1><p>${t('detailsHelp')}</p></div>
+    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')}</p><h1>${t('yourDetails')}</h1>${saunaProgress(step)}<p>${t('detailsHelp')}</p></div>
       <form class="booking-panel" id="sauna-contact-form">
         ${bookingContactFields()}
         <div class="booking-summary"><span>${formatDate(booking.date)} · ${booking.time}</span><strong>${bookingLabel} · ${guestSummary}</strong></div>
         <div class="booking-actions">${button(t('back'), 'previous-step', 'button button-outline')}${button(t('reviewBooking'), 'submit', 'button button-dark')}</div>
       </form>`
   } else if (step === 3) {
-    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')} · ${t('step')} 3 ${t('of')} 4</p><h1>${t('reviewBooking')}</h1><p>${t('reviewHelp')}</p></div>
+    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')}</p><h1>${t('reviewBooking')}</h1>${saunaProgress(step)}<p>${t('reviewHelp')}</p></div>
       <section class="booking-panel review-panel">
         <p class="eyebrow">${t('yourBooking')}</p>
         ${reviewRow(t('dateAndTime'), `${formatDate(booking.date)} · ${booking.time}`)}
@@ -1104,7 +1112,7 @@ function saunaBooking(step) {
       </section>
       <div class="booking-actions">${button(t('changeDetails'), 'previous-step', 'button button-outline')}${button(t('confirmBooking'), 'confirm-sauna')}</div>`
   } else {
-    content = `<section class="booking-success"><span class="success-mark" aria-hidden="true">✓</span><p class="eyebrow">${t('booking')} · ${t('sauna')}</p><h1>${t('bookingDone')}</h1><p>${t('bookingDoneHelp')}</p>
+    content = `<section class="booking-success"><span class="success-mark" aria-hidden="true">✓</span><p class="eyebrow">${t('booking')} · ${t('sauna')}</p><h1>${t('bookingDone')}</h1>${saunaProgress(step)}<p>${t('bookingDoneHelp')}</p>
       <div class="booking-summary success-summary"><strong>${formatDate(booking.date)} · ${booking.time}</strong><span>${isPrivate ? `${bookingLabel} · ${guestSummary}` : `${guests} · ${bookingLabel}`}</span></div>
       ${link(t('backToHome'), '/', 'button button-dark')}
     </section>`
@@ -1221,20 +1229,23 @@ function packageBooking(step) {
   return bookingShell('packages', step, 2, content)
 }
 
-function privateBooking(step) {
-  const inquiry = state.privateInquiry
-  const formFields = `<div class="form-grid booking-contact-fields private-fields">
+function privateInquiryFields(inquiry) {
+  return `<div class="form-grid booking-contact-fields private-fields">
     <label class="field"><span>${t('name')}</span><input name="name" autocomplete="name" required value="${escapeHTML(inquiry.name)}"></label>
     <label class="field"><span>${t('email')}</span><input name="email" type="email" autocomplete="email" required value="${escapeHTML(inquiry.email)}"></label>
     <label class="field"><span>${t('phone')}</span><input name="phone" type="tel" autocomplete="tel" required value="${escapeHTML(inquiry.phone)}"></label>
     <label class="field"><span>${t('preferredDate')}</span><input name="desiredDate" value="${escapeHTML(inquiry.desiredDate)}"></label>
     <label class="field"><span>${t('peopleAndRequests')}</span><textarea name="details" rows="3" required>${escapeHTML(inquiry.details)}</textarea></label>
   </div>`
+}
+
+function privateBooking(step) {
+  const inquiry = state.privateInquiry
   const content = step === 1
     ? `<div class="booking-heading"><p class="eyebrow">${t('wholeTitle')}</p><h1>${t('privateInquiryTitle')}</h1><p>${t('privateInquiryHelp')}</p></div>
       <section class="booking-panel private-venues">${venueCards()}</section>
       <form class="booking-panel private-form" id="private-inquiry-form">
-        ${formFields}
+        ${privateInquiryFields(inquiry)}
         <section class="private-info-card">
           <p class="eyebrow">${t('inquiry')}</p><h2>${t('privateBookingTitle')}</h2><p>${t('privateBookingInfo')}</p>
         </section>
@@ -1265,13 +1276,13 @@ function reviewRow(label, value) {
 function renderPackage() {
   const id = location.pathname.split('/').pop()
   const packageData = id === 'reset'
-    ? { title: t('reset'), description: t('resetText'), price: t('resetPrice'), number: '01' }
+    ? { title: t('reset'), description: t('resetText'), price: t('resetPrice') }
     : id === 'sweet-tooth'
-      ? { title: t('sweetTooth'), description: t('sweetText'), price: t('sweetPrice'), number: '02' }
+      ? { title: t('sweetTooth'), description: t('sweetText'), price: t('sweetPrice') }
       : id === 'romantic-getaway'
-        ? { title: t('romanticGetaway'), description: t('romanticText'), price: t('romanticPrice'), number: '03' }
+        ? { title: t('romanticGetaway'), description: t('romanticText'), price: t('romanticPrice') }
         : id === 'party-at-noon'
-          ? { title: t('partyAtNoon'), description: t('partyText'), price: t('partyPrice'), number: '04' }
+          ? { title: t('partyAtNoon'), description: t('partyText'), price: t('partyPrice') }
           : null
 
   if (!packageData) {
@@ -1283,7 +1294,7 @@ function renderPackage() {
     ${link(`← ${t('navPackages')}`, '/#packages', 'text-link')}
     ${id === 'reset'
       ? `<div class="package-detail-art package-detail-photo"><img src="${yogaImage}" alt="${state.language === 'sv' ? 'Yoga i solnedgången bredvid en vedeldad bastu' : 'Yoga at sunset beside a wood-fired sauna'}"></div>`
-      : `<div class="package-detail-art" aria-hidden="true"><span>${packageData.number}</span><div class="package-circle"></div></div>`}
+      : `<div class="package-detail-art" aria-hidden="true"><div class="package-circle"></div></div>`}
     <p class="eyebrow">${t('packageDetails')}</p><h1>${packageData.title}</h1><p class="lead">${packageData.description}</p>
     <p class="package-detail-price">${packageData.price}</p>
     <p>${t('eventDetails')}</p>
@@ -1317,7 +1328,7 @@ function renderExperiences() {
 
 function renderEvents() {
   app.innerHTML = `${header()}<main id="main" class="simple-page events-page">
-    <p class="eyebrow">${t('eventsEyebrow')}</p><h1>${t('eventsPageTitle')}</h1><p id="event-dates" class="lead">${t('eventsPageHelp')}</p>
+    <h1>${t('eventsPageTitle')}</h1><p id="event-dates" class="lead">${t('eventsPageHelp')}</p>
     <div class="event-list event-list-page">${eventCard('01', t('eventPizza'), pizzaImage, t('eventPizzaImageAlt'))}${eventCard('02', t('eventWaffle'), waffleImage, t('eventWaffleImageAlt'))}${eventCard('03', t('eventMusic'), musicImage, t('eventMusicImageAlt'))}</div>
     ${link(t('sendInquiry'), '/contact?topic=events', 'button button-dark')}
   </main>${footer()}`
@@ -1327,6 +1338,23 @@ function renderContact() {
   const params = new URLSearchParams(location.search)
   const topic = params.get('topic')
   if (topic === 'whole-loimos') {
+    if (params.get('view') === 'enquiry') {
+      app.innerHTML = `${header()}<main id="main" class="simple-page contact-page">
+        <div class="booking-visual-band whole-enquiry-visual">
+          <img src="${celebrationImage}" alt="">
+          <div class="booking-visual-shade"></div>
+          <div class="booking-visual-caption"><span>${t('heroEyebrow')}</span><strong>${t('wholeText')}</strong></div>
+        </div>
+        <p class="eyebrow">${t('wholeTitle')}</p><h1>${t('wholeBookingHeading')}</h1><p class="lead">${t('privateInquiryHelp')}</p>
+        <form class="booking-panel contact-form" id="whole-inquiry-form">
+          ${privateInquiryFields(state.wholeInquiry)}
+          <p class="payment-note">${t('localOnly')}</p>
+          ${button(t('submitPrivateInquiry'), 'submit')}
+          <p role="status" hidden>${t('inquiryDone')}</p>
+        </form>
+      </main>${footer()}`
+      return
+    }
     const step = Math.min(2, Math.max(1, Number(params.get('step')) || 1))
     app.innerHTML = privateBooking(step)
     return
@@ -1716,6 +1744,11 @@ app.addEventListener('change', (event) => {
 
 app.addEventListener('input', (event) => {
   const field = event.target
+  if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) && field.form?.id === 'whole-inquiry-form') {
+    const formData = new FormData(field.form)
+    for (const key of Object.keys(state.wholeInquiry)) state.wholeInquiry[key] = String(formData.get(key) || '')
+    field.form.querySelector('[role="status"]').hidden = true
+  }
   if (field instanceof HTMLInputElement && field.hasAttribute('data-admin-search')) {
     state.admin.search = field.value
     renderAdminResults()
@@ -1733,6 +1766,9 @@ app.addEventListener('submit', (event) => {
     event.preventDefault()
     form.reset()
     navigate('/admin')
+  } else if (form.id === 'whole-inquiry-form') {
+    event.preventDefault()
+    form.querySelector('[role="status"]').hidden = false
   } else if (form.id === 'sauna-contact-form') {
     event.preventDefault()
     if (selectedSaunaSlotAvailability() <= 0) return
