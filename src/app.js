@@ -1028,7 +1028,7 @@ function bookingShell(kind, step, totalSteps, content) {
             <button class="language-toggle" type="button" data-action="toggle-language" aria-label="${t('languageLabel')}">${t('language')}</button>
           </div>
         </div>
-        <div class="booking-content">${content}</div>
+        <div class="booking-content">${saunaProgress(step)}${content}</div>
       </main>
     </div>`
   }
@@ -1047,11 +1047,11 @@ function bookingShell(kind, step, totalSteps, content) {
 
 function saunaProgress(step) {
   const label = `${t('step')} ${step} ${t('of')} 4`
-  const bars = Array.from({ length: 4 }, (_, index) =>
-    `<span class="progress-bar ${index < step ? 'complete' : ''}"></span>`).join('')
+  const dots = Array.from({ length: 4 }, (_, index) =>
+    `<span class="sauna-progress-dot${index + 1 === step ? ' is-current' : ''}"></span>`).join('')
   return `<div class="sauna-progress">
     <span>${label}</span>
-    <div class="sauna-progress-bars" role="progressbar" aria-label="${t('booking')}" aria-valuenow="${step}" aria-valuemin="1" aria-valuemax="4" aria-valuetext="${label}">${bars}</div>
+    <div class="sauna-progress-dots" role="progressbar" aria-label="${t('booking')}" aria-valuenow="${step}" aria-valuemin="1" aria-valuemax="4" aria-valuetext="${label}">${dots}</div>
   </div>`
 }
 
@@ -1067,7 +1067,7 @@ function saunaBooking(step) {
   let content = ''
 
   if (step === 1) {
-    content = `<div class="booking-heading"><p class="eyebrow">${isPrivate ? t('privateSaunaExclusive') : t('booking')}</p><h1>${t('dateAndTime')}</h1>${saunaProgress(step)}<p>${isPrivate ? t('privateSaunaHelp') : t('dateAndTimeHelp')}</p></div>
+    content = `<div class="booking-heading"><p class="eyebrow">${isPrivate ? t('privateSaunaExclusive') : t('booking')}</p><h1>${t('dateAndTime')}</h1><p>${isPrivate ? t('privateSaunaHelp') : t('dateAndTimeHelp')}</p></div>
       <section class="booking-panel booking-date-panel">
         <div class="booking-calendar-column">
           <div class="field-title">${t('selectDate')}</div>
@@ -1096,14 +1096,14 @@ function saunaBooking(step) {
       </section>
       <div class="booking-actions">${link(t('backToHome'), '/', 'text-link')}${button(t('continue'), 'continue', 'button button-dark', selectedSlotPlaces === 0)}</div>`
   } else if (step === 2) {
-    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')}</p><h1>${t('yourDetails')}</h1>${saunaProgress(step)}<p>${t('detailsHelp')}</p></div>
+    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')}</p><h1>${t('yourDetails')}</h1><p>${t('detailsHelp')}</p></div>
       <form class="booking-panel" id="sauna-contact-form">
         ${bookingContactFields()}
         <div class="booking-summary"><span>${formatDate(booking.date)} · ${booking.time}</span><strong>${bookingLabel} · ${guestSummary}</strong></div>
         <div class="booking-actions">${button(t('back'), 'previous-step', 'button button-outline')}${button(t('reviewBooking'), 'submit', 'button button-dark')}</div>
       </form>`
   } else if (step === 3) {
-    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')}</p><h1>${t('reviewBooking')}</h1>${saunaProgress(step)}<p>${t('reviewHelp')}</p></div>
+    content = `<div class="booking-heading"><p class="eyebrow">${t('booking')}</p><h1>${t('reviewBooking')}</h1><p>${t('reviewHelp')}</p></div>
       <section class="booking-panel review-panel">
         <p class="eyebrow">${t('yourBooking')}</p>
         ${reviewRow(t('dateAndTime'), `${formatDate(booking.date)} · ${booking.time}`)}
@@ -1117,7 +1117,7 @@ function saunaBooking(step) {
       </section>
       <div class="booking-actions">${button(t('changeDetails'), 'previous-step', 'button button-outline')}${button(t('confirmBooking'), 'confirm-sauna')}</div>`
   } else {
-    content = `<section class="booking-success"><span class="success-mark" aria-hidden="true">✓</span><p class="eyebrow">${t('booking')} · ${t('sauna')}</p><h1>${t('bookingDone')}</h1>${saunaProgress(step)}<p>${t('bookingDoneHelp')}</p>
+    content = `<section class="booking-success"><span class="success-mark" aria-hidden="true">✓</span><p class="eyebrow">${t('booking')} · ${t('sauna')}</p><h1>${t('bookingDone')}</h1><p>${t('bookingDoneHelp')}</p>
       <div class="booking-summary success-summary"><strong>${formatDate(booking.date)} · ${booking.time}</strong><span>${isPrivate ? `${bookingLabel} · ${guestSummary}` : `${guests} · ${bookingLabel}`}</span></div>
       ${link(t('backToHome'), '/', 'button button-dark')}
     </section>`
