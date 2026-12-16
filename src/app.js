@@ -21,6 +21,7 @@ function logoLockup(cls = '', alt = '') {
 }
 import siteMap from './assets/loimos-illustrated-map.png'
 import yogaImage from './assets/loimos-yoga-sunset.png'
+import sweetToothImage from './assets/loimos-sweet-tooth.png'
 
 const app = document.querySelector('#app')
 
@@ -813,9 +814,13 @@ function venueCards() {
 
 function packageCard(id, title, description, price) {
   const to = `/packages/${id}`
+  const image = id === 'reset' ? yogaImage : id === 'sweet-tooth' ? sweetToothImage : null
+  const imageAlt = id === 'reset'
+    ? (state.language === 'sv' ? 'Yoga i solnedgången bredvid en vedeldad bastu' : 'Yoga at sunset beside a wood-fired sauna')
+    : (state.language === 'sv' ? 'Picknick med bakverk och cykel vid vattnet' : 'A picnic with pastries and a bicycle by the water')
   return `<article class="package-card package-${id}">
-    ${id === 'reset'
-      ? `<div class="package-placeholder package-photo"><img src="${yogaImage}" alt="${state.language === 'sv' ? 'Yoga i solnedgången bredvid en vedeldad bastu' : 'Yoga at sunset beside a wood-fired sauna'}"></div>`
+    ${image
+      ? `<div class="package-placeholder package-photo"><img src="${image}" alt="${imageAlt}"></div>`
       : `<div class="package-placeholder">${state.language === 'sv' ? 'PAKETBILD' : 'PACKAGE IMAGE'}</div>`}
     <div class="package-copy"><h3>${title}</h3><p>${description}</p>
       <div class="package-card-footer"><strong>${price}</strong>${link(`${t('openPackage')} ${title}`, to, 'button button-dark')}</div>
